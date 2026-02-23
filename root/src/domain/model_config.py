@@ -1,8 +1,21 @@
 from dataclasses import dataclass
 from typing import Tuple, Literal
 
-Activation = Literal["relu", "sigmoid", "tanh", "gelu"]
-OptimizerType = Literal["sgd", "adam", "rmsprop"]
+Activation = Literal[
+    "exponential", "gelu", "hard_sigmoid",
+    "hard_silu", "hard_swish", "leaky_relu",
+    "linear", "log_softmax", "mish", 
+    "relu6", "sigmoid", "silu",
+    "softplus", "softsign", "swish",
+    "tanh"
+]
+OptimizerType = Literal[
+    "ada_delta", "ada_factor", "ada_grad",
+    "adam", "adam_w", "adam_ax",
+    "ftrl", "lion", "nadam", 
+    "rms_prop", "sgd"
+]
+
 DeviceType = Literal["cpu", "gpu", "auto"]
 
 @dataclass(frozen=True)
@@ -25,7 +38,7 @@ class TrainingConfig:
     batch_size: int # Размер партии
     epochs: int # Количество эпох
     
-    optimizer: OptimizerType # Оптимизатор
+    optimizer_type: OptimizerType # Оптимизатор
     weight_decay: float # Значение изменения веса
     shuffle: bool # Использовать тасовку обучающих данных?
 
@@ -33,8 +46,8 @@ class TrainingConfig:
 class ExperimentConfig:
     "Конфигурация эксперимента"
 
-    model: ModelConfig
-    training: TrainingConfig
+    model_config: ModelConfig
+    training_config: TrainingConfig
 
     seed: int
     device: DeviceType

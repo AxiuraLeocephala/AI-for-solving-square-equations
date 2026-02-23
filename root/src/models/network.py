@@ -10,38 +10,38 @@ class NeuralNetwork:
     "Адаптер domain-конфигурации к конкретной реализации на TensorFlow"
 
     def __init__(self, model_config: ModelConfig) -> tf.keras.Model:
-        self.__model_config: ModelConfig = model_config
-        self.__model: tf.keras.Model = self.__build_model()
+        self.model_config: ModelConfig = model_config
+        self.model: tf.keras.Model = self.__build_model()
 
     @property
     def model(self) -> tf.keras.Model:
-        return self.__model
+        return self.model
 
     def __build_model(self):
         model_layers: List[tf.keras.layers.Layer] = []
 
         model_layers.append(
-            tf.keras.layers.Input(shape=(self.__model_config.input_size,))
+            tf.keras.layers.Input(shape=(self.model_config.input_size,))
         )
 
-        for units in self.__model_config.hidden_layers:
+        for units in self.model_config.hidden_layers:
             model_layers.append(
                 tf.keras.layers.Dense(
                     units=units, 
-                    activation=self.__model_config.activation,
-                    use_bias=self.__model_config.use_bias,
+                    activation=self.model_config.activation,
+                    use_bias=self.model_config.use_bias,
                     kernel_initializer=self.__he_initializer()
                 )
             )
 
             # Деактивирующий слой
-            if self.__model_config.dropout_rate > 0:
-                model_layers.append(tf.keras.layers.Dropout(self.__model_config.dropout_rate))
+            if self.model_config.dropout_rate > 0:
+                model_layers.append(tf.keras.layers.Dropout(self.model_config.dropout_rate))
 
         model_layers.append(
             tf.keras.layers.Dense(
-                units=self.__model_config.output_size,
-                use_bias=self.__model_config.use_bias
+                units=self.model_config.output_size,
+                use_bias=self.model_config.use_bias
             )
         )
 
@@ -50,7 +50,7 @@ class NeuralNetwork:
     def visualize_weights_distribution(self) -> None:
         weights = []
 
-        for layer in self.__model.layers:
+        for layer in self.model.layers:
             if hasattr(layer, "kernel"):
                 weights.append(layer.kernel.numpy().flatten())
         

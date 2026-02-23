@@ -18,7 +18,7 @@ class PermInvariantLossMin(Loss):
             value=prediction, num_or_size_splits=4, axis=-1
         )
 
-        # complex преобразует два числа (действительную и мнимую часть 
+        # complex объединяет два числа (действительную и мнимую часть 
         # комплексного числа) в одно число
         a = tf.complex(a_re, a_im)
         b = tf.complex(b_re, b_im)

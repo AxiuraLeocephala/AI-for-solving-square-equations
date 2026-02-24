@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Tuple, Literal
+from typing import overload, Literal, Tuple, Optional
 
 Activation = Literal[
     "exponential", "gelu", "hard_sigmoid",
@@ -34,13 +34,24 @@ class ModelConfig:
 class TrainingConfig:
     "Конфигурация процесса обучения"
 
-    learning_rate: float # Скорость обучения
     batch_size: int # Размер партии
     epochs: int # Количество эпох
-    
-    optimizer_type: OptimizerType # Оптимизатор
-    weight_decay: float # Значение изменения веса
     shuffle: bool # Использовать тасовку обучающих данных?
+
+    optimizer_type: OptimizerType # Оптимизатор
+    learning_rate: float # Скорость обучения
+    rho: float
+    epsilon: float
+    weight_decay: float # Значение изменения веса
+    clipnorm: float
+    clipvalue: float
+    use_ema: bool
+    ema_momentum: float
+    ema_overwrite_frequency: int
+    loss_scale_factor: float
+    gradient_acculation_steps: int
+    name: str
+    
 
 @dataclass(frozen=True)
 class ExperimentConfig:

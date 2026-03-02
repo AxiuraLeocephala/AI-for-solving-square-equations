@@ -51,9 +51,8 @@ class TrainingConfig:
     loss_scale_factor: float
     gradient_acculation_steps: int
     name: str
-    
 
-@dataclass(frozen=True)
+@dataclass
 class ExperimentConfig:
     "Конфигурация эксперимента"
 

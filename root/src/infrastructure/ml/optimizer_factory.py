@@ -1,5 +1,7 @@
-from typing import Any
+from typing import overload
+
 import keras.optimizers as opt
+import keras as kr
 
 from root.src.domain.model_config import OptimizerType
 
@@ -17,10 +19,9 @@ OPTIMIZERS = {
     "sgd": opt.SGD,
 }
 
-def build_optimizer(optimizer_name: OptimizerType, **kwargs):
-    try:
-        optimizer_cls = OPTIMIZERS[optimizer_name]
-    except KeyError:
-        raise KeyError(f"Unknown optimizer: {optimizer_name}")
-    
-    return optimizer_cls(**kwargs)
+class BuildOptimizer:
+    def __init__(self, optimizer_name: OptimizerType, **kwargs):
+        try:
+            optimizer_cls = OPTIMIZERS[optimizer_name]
+        except KeyError:
+            raise KeyError(f"Unknown optimizer: {optimizer_name}")

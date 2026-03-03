@@ -19,9 +19,11 @@ OPTIMIZERS = {
     "sgd": opt.SGD,
 }
 
-class BuildOptimizer:
-    def __init__(self, optimizer_name: OptimizerType, **kwargs):
+class FactoryOptimizer:
+    @classmethod
+    def build(cls, optimizer_type: OptimizerType, **kwargs) -> kr.optimizers.Optimizer:
         try:
-            optimizer_cls = OPTIMIZERS[optimizer_name]
+            optimizer_cls = OPTIMIZERS[optimizer_type]
+            return optimizer_cls(**kwargs)
         except KeyError:
-            raise KeyError(f"Unknown optimizer: {optimizer_name}")
+            raise KeyError(f"Unknown optimizer: {optimizer_type}")

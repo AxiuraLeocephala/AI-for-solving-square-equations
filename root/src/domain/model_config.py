@@ -34,23 +34,21 @@ class ModelConfig:
 class TrainingConfig:
     "Конфигурация процесса обучения"
 
-    batch_size: int # Размер партии
-    epochs: int # Количество эпох
-    shuffle: bool # Использовать тасовку обучающих данных?
-
-    optimizer_type: OptimizerType # Оптимизатор
-    learning_rate: float # Скорость обучения
-    rho: float
-    epsilon: float
-    weight_decay: float # Значение изменения веса
-    clipnorm: float
-    clipvalue: float
-    use_ema: bool
-    ema_momentum: float
-    ema_overwrite_frequency: int
-    loss_scale_factor: float
-    gradient_acculation_steps: int
-    name: str
+    batch_size: int  # Размер партии
+    clipnorm: float # максимальная длина градиента
+    clipvalue: float # максимальное значение градиента
+    ema_momentum: float # конфициент импульса
+    ema_overwrite_frequency: int # частота перезаписи переменных    
+    epochs: int  # Количество эпох
+    epsilon: float # Случайность в процедуре выбора действий в алгоримте 
+    global_clipnorm: float # максимальное значение грдиентов всех весов модели
+    gradient_acculation_steps: int # Чилов шагов накопления градиентов
+    learning_rate: float  # Скорость обучения
+    loss_scale_factor: float # Фактор, маштабирующий функцию потерь
+    optimizer_type: OptimizerType  # Тип оптимизатора
+    rho: float # Евклидово расстояние входного вектора x до точки, сопоставленной j-му нейрону
+    shuffle: bool  # Использовать тасовку обучающих данных?
+    weight_decay: float  # Значение изменения веса
 
 @dataclass
 class ExperimentConfig:
